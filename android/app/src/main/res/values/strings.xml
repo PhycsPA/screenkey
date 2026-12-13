@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ScreenKey Android</string>
+    <string name="accessibility_desc">ScreenKey Android watches which app is in front so it can count per-app screen time. It does not read what you type.</string>
+    <string name="device_admin_desc">ScreenKey Android asks Android to require an extra deactivate step before the app can be removed.</string>
+</resources>

@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+android/.gradle/
+android/app/build/
+android/local.properties
+*.user

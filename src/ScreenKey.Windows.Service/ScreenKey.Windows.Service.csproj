@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-ScreenKey.Windows.Service-adf31eea-1194-404c-a157-2ef6cde27ce5</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ScreenKey.Windows.Core\ScreenKey.Windows.Core.csproj" />
+    <ProjectReference Include="..\ScreenKey.Windows.Schedule\ScreenKey.Windows.Schedule.csproj" />
+    <ProjectReference Include="..\ScreenKey.Windows.Hardening\ScreenKey.Windows.Hardening.csproj" />
+  </ItemGroup>
+</Project>

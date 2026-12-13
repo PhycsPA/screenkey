@@ -1,0 +1,49 @@
+<Window x:Class="ScreenKey.Windows.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ScreenKey Windows"
+        Height="720" Width="980"
+        MinHeight="560" MinWidth="720"
+        Background="{StaticResource BgBrush}"
+        Closing="Window_Closing">
+  <Grid>
+    <DockPanel x:Name="FullUiRoot">
+      <Border DockPanel.Dock="Top" Padding="20,16" Background="{StaticResource PanelBrush}">
+        <Grid>
+          <TextBlock Text="ScreenKey Windows" FontFamily="{StaticResource DisplayFont}" FontSize="28"
+                     Foreground="{StaticResource InkBrush}" VerticalAlignment="Center"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Home" Click="NavHome_Click"/>
+            <Button Content="Schedule" Click="NavSchedule_Click"/>
+            <Button Content="Keyholder" Click="NavKeyholder_Click"/>
+            <Button Content="Hardening" Click="NavHardening_Click"/>
+            <Button Content="Setup" Click="NavSetup_Click"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <ScrollViewer Padding="24">
+        <ContentControl x:Name="PageHost"/>
+      </ScrollViewer>
+    </DockPanel>
+
+    <!-- Locked: code entry OR shut down only. No forced power-off. -->
+    <Grid x:Name="LockedUiRoot" Visibility="Collapsed" Background="{StaticResource BgBrush}">
+      <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="420">
+        <TextBlock Text="ScreenKey Windows" FontFamily="{StaticResource DisplayFont}" FontSize="40"
+                   HorizontalAlignment="Center" Foreground="{StaticResource InkBrush}"/>
+        <TextBlock Text="Locked since 22:00" FontFamily="{StaticResource BodyFont}" FontSize="18"
+                   HorizontalAlignment="Center" Margin="0,8,0,0" Foreground="{StaticResource DangerBrush}"/>
+        <TextBlock Text="You can enter the authenticator code from your keyholder, or shut down this PC. Nothing else is available. ScreenKey Windows does not shut the PC down by itself."
+                   TextWrapping="Wrap" TextAlignment="Center" Opacity="0.8" Margin="0,16,0,24"/>
+        <TextBlock Text="Authenticator code" FontWeight="SemiBold" Margin="0,0,0,8"/>
+        <PasswordBox x:Name="UnlockBox" Height="40" Margin="0,0,0,12"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+          <Button Content="Unlock" Click="Unlock_Click" Padding="20,10"/>
+          <Button Content="Shut down" Click="Shutdown_Click" Padding="20,10"
+                  Background="{StaticResource DangerBrush}"/>
+        </StackPanel>
+        <TextBlock x:Name="UnlockStatus" HorizontalAlignment="Center" Margin="0,16,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>

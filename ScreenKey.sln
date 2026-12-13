@@ -1,0 +1,85 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{F501DF08-EBBF-4D53-86F0-132BB6F53923}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenKey.Windows.Hardening", "src\ScreenKey.Windows.Hardening\ScreenKey.Windows.Hardening.csproj", "{1548F782-5E10-436A-86CA-C29AFCE7E54E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenKey.Windows", "src\ScreenKey.Windows\ScreenKey.Windows.csproj", "{2E9D1AAE-B840-4C9A-B5FD-905FB40E6509}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenKey.Windows.Service", "src\ScreenKey.Windows.Service\ScreenKey.Windows.Service.csproj", "{D383B083-F2BB-456D-BD30-2447C7AAD60F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0F18C4DB-3755-4EB6-B02C-8BEB573DC86A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenKey.Windows.Schedule.Tests", "tests\ScreenKey.Windows.Schedule.Tests\ScreenKey.Windows.Schedule.Tests.csproj", "{027FF335-D601-46C2-9D3C-40D6BEB26B74}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenKey.Windows.Core.Tests", "tests\ScreenKey.Windows.Core.Tests\ScreenKey.Windows.Core.Tests.csproj", "{8C9FA6F6-3A4C-4493-84B9-D2E836935E83}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenKey.Relay", "src\ScreenKey.Relay\ScreenKey.Relay.csproj", "{0F81B73C-3C92-455D-B51D-825C3A97D0F9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenKey.Windows.Schedule", "src\ScreenKey.Windows.Schedule\ScreenKey.Windows.Schedule.csproj", "{B56EE5DD-7719-419F-B488-2729A11EDB4E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenKey.Windows.Core", "src\ScreenKey.Windows.Core\ScreenKey.Windows.Core.csproj", "{3004D962-F55A-4544-97F6-25320563027E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenKey.Account", "src\ScreenKey.Account\ScreenKey.Account.csproj", "{4C6647D4-1635-496F-852B-B70C14074CA7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1548F782-5E10-436A-86CA-C29AFCE7E54E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1548F782-5E10-436A-86CA-C29AFCE7E54E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1548F782-5E10-436A-86CA-C29AFCE7E54E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1548F782-5E10-436A-86CA-C29AFCE7E54E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2E9D1AAE-B840-4C9A-B5FD-905FB40E6509}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E9D1AAE-B840-4C9A-B5FD-905FB40E6509}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E9D1AAE-B840-4C9A-B5FD-905FB40E6509}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E9D1AAE-B840-4C9A-B5FD-905FB40E6509}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D383B083-F2BB-456D-BD30-2447C7AAD60F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D383B083-F2BB-456D-BD30-2447C7AAD60F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D383B083-F2BB-456D-BD30-2447C7AAD60F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D383B083-F2BB-456D-BD30-2447C7AAD60F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{027FF335-D601-46C2-9D3C-40D6BEB26B74}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{027FF335-D601-46C2-9D3C-40D6BEB26B74}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{027FF335-D601-46C2-9D3C-40D6BEB26B74}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{027FF335-D601-46C2-9D3C-40D6BEB26B74}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8C9FA6F6-3A4C-4493-84B9-D2E836935E83}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C9FA6F6-3A4C-4493-84B9-D2E836935E83}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C9FA6F6-3A4C-4493-84B9-D2E836935E83}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C9FA6F6-3A4C-4493-84B9-D2E836935E83}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0F81B73C-3C92-455D-B51D-825C3A97D0F9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0F81B73C-3C92-455D-B51D-825C3A97D0F9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0F81B73C-3C92-455D-B51D-825C3A97D0F9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0F81B73C-3C92-455D-B51D-825C3A97D0F9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B56EE5DD-7719-419F-B488-2729A11EDB4E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B56EE5DD-7719-419F-B488-2729A11EDB4E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B56EE5DD-7719-419F-B488-2729A11EDB4E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B56EE5DD-7719-419F-B488-2729A11EDB4E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3004D962-F55A-4544-97F6-25320563027E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3004D962-F55A-4544-97F6-25320563027E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3004D962-F55A-4544-97F6-25320563027E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3004D962-F55A-4544-97F6-25320563027E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4C6647D4-1635-496F-852B-B70C14074CA7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C6647D4-1635-496F-852B-B70C14074CA7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C6647D4-1635-496F-852B-B70C14074CA7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C6647D4-1635-496F-852B-B70C14074CA7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{1548F782-5E10-436A-86CA-C29AFCE7E54E} = {F501DF08-EBBF-4D53-86F0-132BB6F53923}
+		{2E9D1AAE-B840-4C9A-B5FD-905FB40E6509} = {F501DF08-EBBF-4D53-86F0-132BB6F53923}
+		{D383B083-F2BB-456D-BD30-2447C7AAD60F} = {F501DF08-EBBF-4D53-86F0-132BB6F53923}
+		{027FF335-D601-46C2-9D3C-40D6BEB26B74} = {0F18C4DB-3755-4EB6-B02C-8BEB573DC86A}
+		{8C9FA6F6-3A4C-4493-84B9-D2E836935E83} = {0F18C4DB-3755-4EB6-B02C-8BEB573DC86A}
+		{0F81B73C-3C92-455D-B51D-825C3A97D0F9} = {F501DF08-EBBF-4D53-86F0-132BB6F53923}
+		{B56EE5DD-7719-419F-B488-2729A11EDB4E} = {F501DF08-EBBF-4D53-86F0-132BB6F53923}
+		{3004D962-F55A-4544-97F6-25320563027E} = {F501DF08-EBBF-4D53-86F0-132BB6F53923}
+		{4C6647D4-1635-496F-852B-B70C14074CA7} = {F501DF08-EBBF-4D53-86F0-132BB6F53923}
+	EndGlobalSection
+EndGlobal

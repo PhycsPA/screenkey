@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.ScreenKey" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#2F6B4F</item>
+        <item name="colorPrimaryVariant">#1C1917</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:statusBarColor">#1C1917</item>
+        <item name="android:windowBackground">#F4F1EA</item>
+        <item name="android:fontFamily">serif</item>
+    </style>
+</resources>

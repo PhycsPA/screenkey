@@ -1,0 +1,27 @@
+<Application x:Class="ScreenKey.Windows.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+  <Application.Resources>
+    <SolidColorBrush x:Key="BgBrush" Color="#F4F1EA"/>
+    <SolidColorBrush x:Key="InkBrush" Color="#1C1917"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#2F6B4F"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="#C43C3C"/>
+    <SolidColorBrush x:Key="PanelBrush" Color="#FFFCF8"/>
+    <FontFamily x:Key="DisplayFont">Georgia, Times New Roman, serif</FontFamily>
+    <FontFamily x:Key="BodyFont">Segoe UI, Candara, sans-serif</FontFamily>
+    <Style TargetType="Button">
+      <Setter Property="Padding" Value="14,8"/>
+      <Setter Property="Margin" Value="0,0,8,0"/>
+      <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Padding" Value="8,6"/>
+      <Setter Property="Margin" Value="0,0,0,10"/>
+      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+    </Style>
+  </Application.Resources>
+</Application>
