@@ -168,7 +168,14 @@ internal sealed class AccountStore
             row.LinkCode,
             keyholderDiscordId = row.KeyholderId,
             keyholderName = row.KeyholderName,
-            devices
+            devices,
+            goalBedtimeMinutes = row.GoalBed,
+            goalWakeMinutes = row.GoalWake,
+            currentBedtimeMinutes = row.CurrentBed,
+            currentWakeMinutes = row.CurrentWake,
+            durationMode = row.DurationMode,
+            manualWeeks = row.ManualWeeks,
+            transitionStart = row.TransitionStart
         };
     }
 
