@@ -44,6 +44,17 @@ app.MapPut("/v1/accounts/me/schedule", (ScheduleBody body, HttpRequest req, Acco
     return updated is null ? Results.Unauthorized() : Results.Ok(updated);
 });
 
+app.MapPut("/v1/accounts/me/unlock", (UnlockBody body, HttpRequest req, AccountStore db) =>
+{
+    var (status, payload) = db.SaveUnlock(Token(req), body.UnlockedForLockDate);
+    return status switch
+    {
+        UnlockSaveStatus.Unauthorized => Results.Unauthorized(),
+        UnlockSaveStatus.BadRequest => Results.BadRequest(payload),
+        _ => Results.Ok(payload)
+    };
+});
+
 app.MapGet("/v1/accounts/me/graph", (HttpRequest req, AccountStore db, string? date) =>
 {
     var graph = db.Graph(Token(req), date);
@@ -76,6 +87,8 @@ internal sealed record ScheduleBody(
     int GoalBedtimeMinutes, int GoalWakeMinutes,
     int CurrentBedtimeMinutes, int CurrentWakeMinutes,
     string DurationMode, int? ManualWeeks, string TransitionStart);
+internal sealed record UnlockBody(string? UnlockedForLockDate);
+internal enum UnlockSaveStatus { Ok, Unauthorized, BadRequest }
 internal sealed record ScreenTimeBody(string DeviceId, string AppKey, string Label, int CurrentMinutes, int GoalMinutes);
 
 internal sealed class AccountStore
@@ -100,7 +113,8 @@ internal sealed class AccountStore
               current_wake INTEGER NOT NULL,
               duration_mode TEXT NOT NULL,
               manual_weeks INTEGER,
-              transition_start TEXT NOT NULL
+              transition_start TEXT NOT NULL,
+              unlocked_for_lock_date TEXT
             );
             CREATE TABLE IF NOT EXISTS devices (
               id TEXT PRIMARY KEY,
@@ -118,6 +132,8 @@ internal sealed class AccountStore
               PRIMARY KEY (account_id, device_id, app_key)
             );
             """);
+        try { c.Execute("ALTER TABLE accounts ADD COLUMN unlocked_for_lock_date TEXT"); }
+        catch { /* column already present */ }
     }
 
     public object Create(string name)
@@ -175,8 +191,28 @@ internal sealed class AccountStore
             currentWakeMinutes = row.CurrentWake,
             durationMode = row.DurationMode,
             manualWeeks = row.ManualWeeks,
-            transitionStart = row.TransitionStart
+            transitionStart = row.TransitionStart,
+            unlockedForLockDate = row.UnlockedForLockDate
         };
+    }
+
+    public (UnlockSaveStatus Status, object Payload) SaveUnlock(string? token, string? unlockedForLockDate)
+    {
+        var row = Load(token);
+        if (row is null) return (UnlockSaveStatus.Unauthorized, new { error = "Unauthorized" });
+        string? normalized = null;
+        if (!string.IsNullOrWhiteSpace(unlockedForLockDate))
+        {
+            var raw = unlockedForLockDate.Trim();
+            var slice = raw.Length >= 10 ? raw[..10] : raw;
+            if (!DateOnly.TryParse(slice, out var day))
+                return (UnlockSaveStatus.BadRequest, new { error = "unlockedForLockDate must be YYYY-MM-DD" });
+            normalized = day.ToString("O");
+        }
+        using var c = Open();
+        c.Execute("UPDATE accounts SET unlocked_for_lock_date=$u WHERE id=$id",
+            ("$u", (object?)normalized ?? DBNull.Value), ("$id", row.Id));
+        return (UnlockSaveStatus.Ok, new { ok = true, unlockedForLockDate = normalized });
     }
 
     public object? SaveSchedule(string? token, ScheduleBody body)
@@ -277,7 +313,8 @@ internal sealed class AccountStore
         using var cmd = c.CreateCommand();
         cmd.CommandText = """
             SELECT id, link_code, display_name, keyholder_discord_id, keyholder_name,
-                   goal_bed, goal_wake, current_bed, current_wake, duration_mode, manual_weeks, transition_start
+                   goal_bed, goal_wake, current_bed, current_wake, duration_mode, manual_weeks, transition_start,
+                   unlocked_for_lock_date
             FROM accounts WHERE token=$t
             """;
         cmd.Parameters.AddWithValue("$t", token);
@@ -286,7 +323,8 @@ internal sealed class AccountStore
         return new AccountRow(
             r.GetString(0), r.GetString(1), r.GetString(2), r.GetString(3), r.GetString(4),
             r.GetInt32(5), r.GetInt32(6), r.GetInt32(7), r.GetInt32(8), r.GetString(9),
-            r.IsDBNull(10) ? null : r.GetInt32(10), r.GetString(11));
+            r.IsDBNull(10) ? null : r.GetInt32(10), r.GetString(11),
+            r.FieldCount > 12 && !r.IsDBNull(12) ? r.GetString(12) : null);
     }
 
     private SqliteConnection Open()
@@ -298,7 +336,8 @@ internal sealed class AccountStore
 
     private sealed record AccountRow(
         string Id, string LinkCode, string DisplayName, string KeyholderId, string KeyholderName,
-        int GoalBed, int GoalWake, int CurrentBed, int CurrentWake, string DurationMode, int? ManualWeeks, string TransitionStart);
+        int GoalBed, int GoalWake, int CurrentBed, int CurrentWake, string DurationMode, int? ManualWeeks, string TransitionStart,
+        string? UnlockedForLockDate);
 }
 
 internal static class SqliteExt
